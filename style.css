@@ -1,0 +1,1785 @@
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 0;
+}
+
+/* CONTAINER SIMULANDO TELA DE CELULAR/DESKTOP ESTREITO */
+.app-container {
+    width: 100%;
+    max-width: 450px;
+    background-color: #fbfbfe;
+    min-height: 100vh;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER PRINCIPAL (Roxo com estrelas) */
+.main-header {
+    background: linear-gradient(135deg, #4f1b7c 0%, #b83b8f 50%, #d15277 100%);
+    background-image: radial-gradient(white 1px, transparent 0), radial-gradient(white 1px, transparent 0), linear-gradient(135deg, #4f1b7c 0%, #b83b8f 50%, #d15277 100%);
+    background-size: 20px 20px, 30px 30px, 100% 100%;
+    background-position: 0 0, 15px 15px, 0 0;
+    padding: 20px 15px 10px 15px;
+    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 0px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-family: 'Playball', cursive;
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 400;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* NAVEGAÇÃO DE CATEGORIAS */
+.categories-nav {
+    display: flex;
+    justify-content: space-between;
+    background: white;
+    padding: 10px 8px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.category-item {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.category-item i {
+    font-size: 0.9rem;
+}
+
+/* Aba ativa (Saúde) */
+.category-item.active {
+    background: linear-gradient(90deg, #9c27b0, #e91e63);
+    color: white;
+    box-shadow: 0 3px 8px rgba(233, 30, 99, 0.3);
+}
+
+/* Ícones das abas não ativas com cores suaves */
+.category-item:nth-child(2) i { color: #f48fb1; }
+.category-item:nth-child(3) i { color: #ffd54f; }
+.category-item:nth-child(4) i { color: #ff8a65; }
+
+
+/* SEÇÃO DO TÍTULO "SAÚDE" */
+.section-title {
+    background-color: #f3ebfc;
+    text-align: center;
+    padding: 12px 0;
+}
+
+.section-title h2 {
+    color: #2c1a4d;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+
+/* ÁREA DOS CARDS */
+.content-wrapper {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* ESTILO BASE DO CARD */
+.card {
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    background-size: cover;
+    background-position: center;
+}
+
+.banner-card {
+    height: 160px;
+}
+
+.card-overlay {
+    background: rgba(0, 0, 0, 0.25); /* Sombra leve para destacar os textos */
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* TÍTULOS CURSIVOS INTERNOS */
+.cursive-title {
+    font-family: 'Playball', cursive;
+    color: white;
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 2px;
+}
+
+.card-subtitle {
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* BOTÕES */
+.btn {
+    border: none;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+}
+
+.btn-purple {
+    background: #4a37b3;
+    color: white;
+}
+
+/* GRID DE DOIS CARDS PEQUENOS */
+.grid-2-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.small-card {
+    height: 150px;
+}
+
+.bottom-content {
+    justify-content: flex-end;
+    padding: 12px;
+    background: linear-gradient(transparent 30%, rgba(0,0,0,0.7));
+}
+
+.cursive-title-small {
+    font-family: 'Playball', cursive;
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.card-subtitle-small {
+    color: #e0e0e0;
+    font-size: 0.6rem;
+    margin-bottom: 8px;
+}
+
+.btn-small {
+    border: none;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.btn-pink {
+    background: #d63384;
+    color: white;
+}
+
+.favorite-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border: none;
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.75rem;
+    z-index: 2;
+}
+
+/* CARD ROTINA SAUDÁVEL (FUNDO CLARO) */
+.card-rotina .card-overlay.dark-text {
+    background: rgba(255, 255, 255, 0.6);
+    justify-content: center;
+}
+
+.bold-title {
+    color: #222;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.tags-container {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    background: white;
+    color: #4a37b3;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* IMAGENS DE FUNDO (USANDO PLACEHOLDERS DO UNSPLASH) */
+.card-bem-estar {
+    background-image: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=500&q=80');
+}
+
+.card-pele {
+    background-image: url('https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-alimentacao {
+    background-image: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-rotina {
+    background-image: url('https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=500&q=80');
+}
+
+.card-mental {
+    background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=500&q=80');
+}
+
+.card-bem-estar-2 {
+    background-image: url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=500&q=80');
+}/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 0;
+}
+
+/* CONTAINER DO APLICATIVO */
+.app-container {
+    width: 100%;
+    max-width: 450px;
+    background-color: #fbfbfe;
+    min-height: 100vh;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER PRINCIPAL (Roxo degradê estrelado) */
+.main-header {
+    background: linear-gradient(135deg, #4f1b7c 0%, #b83b8f 50%, #d15277 100%);
+    background-image: radial-gradient(white 1px, transparent 0), radial-gradient(white 1px, transparent 0), linear-gradient(135deg, #4f1b7c 0%, #b83b8f 50%, #d15277 100%);
+    background-size: 20px 20px, 30px 30px, 100% 100%;
+    background-position: 0 0, 15px 15px, 0 0;
+    padding: 20px 15px 10px 15px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-family: 'Playball', cursive;
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 400;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* NAVEGAÇÃO DE CATEGORIAS */
+.categories-nav {
+    display: flex;
+    justify-content: space-between;
+    background: white;
+    padding: 10px 8px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.category-item {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.category-item i {
+    font-size: 0.9rem;
+}
+
+/* Aba ativa atualizada para Moda */
+.category-item.active {
+    background: linear-gradient(90deg, #9c27b0, #e91e63);
+    color: white;
+    box-shadow: 0 3px 8px rgba(233, 30, 99, 0.3);
+}
+
+.category-item:nth-child(1) i { color: #e91e63; }
+.category-item:nth-child(3) i { color: #ffd54f; }
+.category-item:nth-child(4) i { color: #ff8a65; }
+
+/* SEÇÃO DO TÍTULO "FASHION TRENDS" */
+.section-title {
+    background: linear-gradient(90deg, #51136b 0%, #311868 100%);
+    text-align: center;
+    padding: 18px 0;
+    box-shadow: inset 0px 4px 8px rgba(0,0,0,0.2);
+}
+
+.section-title h2 {
+    font-family: 'Playball', cursive;
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* ÁREA DE CONTEÚDO DOS CARDS */
+.content-wrapper {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* BLOCO BRANCO: LOOKS DO MOMENTO */
+.looks-momento-container {
+    background-color: #ffffff;
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+}
+
+.section-heading {
+    color: #222;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: left;
+    margin-bottom: 12px;
+}
+
+.look-card {
+    height: 140px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.look-overlay {
+    background: linear-gradient(transparent 50%, rgba(0,0,0,0.8));
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
+}
+
+.look-overlay span {
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+/* Botão centralizado "Veja Mais Looks" */
+.btn-more-looks {
+    background: linear-gradient(90deg, #32239c, #5e46e8);
+    color: white;
+    border: none;
+    padding: 8px 24px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-top: 15px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(94, 70, 232, 0.3);
+}
+
+/* GRID DE DOIS CARDS PEQUENOS */
+.grid-2-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* ESTILOS DOS CARDS INFERIORES */
+.card {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    background-size: cover;
+    background-position: center;
+}
+
+.small-card {
+    height: 150px;
+}
+
+.bottom-content {
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 12px;
+    background: linear-gradient(transparent 20%, rgba(0,0,0,0.65));
+}
+
+.cursive-title-small {
+    font-family: 'Playball', cursive;
+    color: white;
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.btn-small {
+    border: none;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-pink {
+    background: #d63384;
+    color: white;
+}
+
+/* Botão de Favorito (Coraçãozinho) */
+.favorite-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border: none;
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.75rem;
+    z-index: 2;
+}
+
+/* IMAGENS DE FUNDO DOS LOOKS (UNSPLASH) */
+.look-romantico {
+    background-image: url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80');
+}
+
+.look-casual {
+    background-image: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=300&q=80');
+}
+
+/* IMAGENS DE FUNDO DOS CARDS INFERIORES */
+.card-outono {
+    background-image: url('https://images.unsplash.com/photo-1542060748-10c28b629f6f?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-cores {
+    background-image: url('https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-acessorios {
+    background-image: url('https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-estilo {
+    background-image: url('https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=300&q=80');
+}
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 0;
+}
+
+/* CONTAINER PRINCIPAL */
+.app-container {
+    width: 100%;
+    max-width: 450px;
+    background-color: #f6f5fa;
+    min-height: 100vh;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding-bottom: 70px; /* Espaço para a barra inferior não cobrir o conteúdo */
+}
+
+/* HEADER PRINCIPAL (Roxo degradê estrelado) */
+.main-header {
+    background: linear-gradient(135deg, #4f1b7c 0%, #b83b8f 50%, #d15277 100%);
+    background-image: radial-gradient(white 1px, transparent 0), radial-gradient(white 1px, transparent 0), linear-gradient(135deg, #4f1b7c 0%, #b83b8f 50%, #d15277 100%);
+    background-size: 20px 20px, 30px 30px, 100% 100%;
+    background-position: 0 0, 15px 15px, 0 0;
+    padding: 20px 15px 10px 15px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-family: 'Playball', cursive;
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 400;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* NAVEGAÇÃO DE CATEGORIAS */
+.categories-nav {
+    display: flex;
+    justify-content: space-between;
+    background: white;
+    padding: 10px 8px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.category-item {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+.category-item i {
+    font-size: 0.9rem;
+}
+
+/* Aba ativa atualizada para Dicas */
+.category-item.active {
+    background: linear-gradient(90deg, #9c27b0, #e91e63);
+    color: white;
+    box-shadow: 0 3px 8px rgba(233, 30, 99, 0.3);
+}
+
+.category-item:nth-child(1) i { color: #e91e63; }
+.category-item:nth-child(2) i { color: #f48fb1; }
+.category-item:nth-child(4) i { color: #ff8a65; }
+
+/* SEÇÃO DO TÍTULO "DICAS" */
+.section-title {
+    background-color: #f3ebfc;
+    text-align: center;
+    padding: 12px 0;
+}
+
+.section-title h2 {
+    color: #2c1a4d;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* ÁREA DE CONTEÚDO DOS CARDS */
+.content-wrapper {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* CONTAINER BRANCO (TRUQUES DE BELEZA) */
+.truques-container {
+    background: #fffdfd;
+    border-radius: 18px;
+    padding: 15px;
+    border: 1px solid rgba(233, 30, 99, 0.08);
+}
+
+.cursive-heading {
+    font-family: 'Playball', cursive;
+    color: #2c1a4d;
+    font-size: 1.6rem;
+    font-weight: 400;
+}
+
+.bold-heading {
+    color: #2c1a4d;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.section-subtitle-text {
+    color: #888;
+    font-size: 0.75rem;
+    margin-bottom: 12px;
+}
+
+/* GRID BASE DE CORES E LAYOUT */
+.grid-2-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.gap-modifier {
+    margin-top: -4px;
+}
+
+/* ESTILOS DOS CARDS */
+.card {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    background-size: cover;
+    background-position: center;
+}
+
+.small-card {
+    height: 145px;
+}
+
+.card-overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.bottom-content {
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 12px;
+    background: linear-gradient(transparent 30%, rgba(0,0,0,0.7));
+}
+
+.cursive-title-small {
+    font-family: 'Playball', cursive;
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+}
+
+/* BOTÕES INTERNOS */
+.btn-small {
+    border: none;
+    padding: 5px 14px;
+    border-radius: 15px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-pink {
+    background: #e91e63;
+    color: white;
+}
+
+.btn-purple {
+    background: #7b1fa2;
+    color: white;
+}
+
+/* CORAÇÃO DE FAVORITO */
+.favorite-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.25);
+    border: none;
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.75rem;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* BARRA DE NAVEGAÇÃO INFERIOR FIXA */
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #eee;
+    z-index: 10;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #9e9e9e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.65rem;
+    font-weight: 600;
+}
+
+.nav-item i {
+    font-size: 1.1rem;
+}
+
+.nav-item.active {
+    color: #7b1fa2; /* Roxo para o item ativo */
+}
+
+/* IMAGENS DE FUNDO DOS CARDS (UNSPLASH) */
+.card-segredos {
+    background-image: url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-pele-dicas {
+    background-image: url('https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-hidratacao {
+    background-image: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-ondas {
+    background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-olhos {
+    background-image: url('https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-batom {
+    background-image: url('https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=300&q=80');
+}
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 0;
+}
+
+/* CONTAINER PRINCIPAL (ESTILO MOBILE) */
+.app-container {
+    width: 100%;
+    max-width: 450px;
+    background-color: #f6f5fa;
+    min-height: 100vh;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding-bottom: 80px; /* Espaço para a barra de navegação inferior */
+}
+
+/* HEADER PRINCIPAL */
+.main-header {
+    background: linear-gradient(135deg, #4f1b7c 0%, #b83b8f 50%, #d15277 100%);
+    background-image: radial-gradient(white 1px, transparent 0), radial-gradient(white 1px, transparent 0), linear-gradient(135deg, #4f1b7c 0%, #b83b8f 50%, #d15277 100%);
+    background-size: 20px 20px, 30px 30px, 100% 100%;
+    background-position: 0 0, 15px 15px, 0 0;
+    padding: 20px 15px 15px 15px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.logo {
+    font-family: 'Playball', cursive;
+    color: #ffffff;
+    font-size: 2.2rem;
+    font-weight: 400;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MENU DE CATEGORIAS */
+.categories-nav {
+    display: flex;
+    justify-content: space-between;
+    background: white;
+    padding: 10px 8px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.category-item {
+    text-decoration: none;
+    color: #666;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+/* Estado ativo para a aba Vídeos */
+.category-item.active {
+    background: linear-gradient(90deg, #b83b8f, #e91e63);
+    color: white;
+    box-shadow: 0 3px 8px rgba(233, 30, 99, 0.3);
+}
+
+.category-item:nth-child(1) i { color: #e91e63; }
+.category-item:nth-child(2) i { color: #f48fb1; }
+.category-item:nth-child(3) i { color: #ffd54f; }
+
+
+/* CONTEÚDO DOS VÍDEOS */
+.content-wrapper {
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.video-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.section-title-with-icon {
+    font-size: 1.05rem;
+    color: #1a163a;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon-title {
+    font-size: 1.1rem;
+    color: #444;
+}
+
+/* SEÇÃO DE CARDS GRID */
+.grid-2-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* ESTILO BASE DO CARD DE VÍDEO */
+.card {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    background-size: cover;
+    background-position: center;
+}
+
+.video-card {
+    height: 160px;
+}
+
+.card-overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.bottom-content {
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 12px;
+    background: linear-gradient(transparent 25%, rgba(0, 0, 0, 0.65));
+}
+
+.cursive-title-small {
+    font-family: 'Playball', cursive;
+    color: white;
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* BOTÕES INTERNOS */
+.btn-small {
+    border: none;
+    padding: 4px 14px;
+    border-radius: 15px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-pink {
+    background: #d63384;
+    color: white;
+}
+
+.btn-purple {
+    background: #6f42c1;
+    color: white;
+}
+
+/* MARCADOR DE TEMPO DO VÍDEO */
+.video-duration {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: rgba(0, 0, 0, 0.65);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+}
+
+/* BOTÃO DE FAVORITAR */
+.favorite-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.25);
+    border: none;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.8rem;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* NAVEGAÇÃO INFERIOR FIXA */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 450px;
+    height: 65px;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #eee;
+    z-index: 10;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #9e9e9e;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.65rem;
+    font-weight: 600;
+}
+
+.nav-item i {
+    font-size: 1.15rem;
+}
+
+.nav-item.active {
+    color: #6f42c1;
+}
+
+/* IMAGENS DE FUNDO DOS VÍDEOS (UNSPLASH) */
+.card-make-glow {
+    background-image: url('https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-cabelos-lindos {
+    background-image: url('https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-smokey-eye {
+    background-image: url('https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-penteado-facil {
+    background-image: url('https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-top-batons {
+    background-image: url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=300&q=80');
+}
+
+.card-rotina-make {
+    background-image: url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80');
+}
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* CONTAINER DO CARD DE LOGIN */
+.login-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+/* LOGO DA BORBOLETA */
+.logo-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.logo-circle {
+    width: 85px;
+    height: 85px;
+    background: #fdf0f5;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.1);
+}
+
+.butterfly-icon {
+    width: 65px;
+    height: 65px;
+}
+
+/* TÍTULOS */
+.main-title {
+    color: #0f172a;
+    font-size: 1.65rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: #64748b;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+/* BOTÃO GOOGLE */
+.google-btn {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: background-color 0.2s;
+    margin-bottom: 24px;
+}
+
+.google-btn:hover {
+    background-color: #f8fafc;
+}
+
+.google-icon {
+    width: 18px;
+    height: 18px;
+}
+
+/* DIVISOR (OU) */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.divider span {
+    padding: 0 15px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #94a3b8;
+    letter-spacing: 0.5px;
+}
+
+/* CONFIGURAÇÃO DOS INPUTS */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 12px 12px 12px 42px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    color: #0f172a;
+    background-color: #f8fafc;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.input-wrapper input::placeholder {
+    color: #94a3b8;
+}
+
+.input-wrapper input:focus {
+    border-color: #cbd5e1;
+    background-color: #ffffff;
+}
+
+/* BOTÃO DE SUBMIT (ENTRAR) */
+.submit-btn {
+    width: 100%;
+    background-color: #0f172a;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: #1e293b;
+}
+
+/* LINKS INFERIORES (FOOTER) */
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    font-size: 0.78rem;
+}
+
+.footer-link {
+    color: #64748b;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.footer-link:hover {
+    text-decoration: underline;
+}
+
+.signup-text {
+    color: #64748b;
+    font-weight: 500;
+}
+
+.signup-link {
+    color: #0f172a;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.signup-link:hover {
+    text-decoration: underline;
+}
+/* Reset básico de estilos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Fundo com o degradê idêntico à imagem (Roxo escuro para Rosa/Magente vibrante) */
+body {
+    background: linear-gradient(180deg, #2d0b5a 0%, #631265 40%, #e13084 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    color: #ffffff;
+    padding: 25px 15px;
+}
+
+/* Container centralizado que segura os elementos */
+.profile-container {
+    width: 100%;
+    max-width: 550px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Botão de início no topo esquerdo */
+.home-btn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.home-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Título superior "MEU PERFIL" */
+.page-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 30px;
+    margin-top: 8px;
+}
+
+/* Foto do perfil */
+.avatar-container {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.avatar-img {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.4);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #333;
+}
+
+.avatar-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Ícone de câmera sobreposto à foto */
+.camera-badge {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 30px;
+    height: 30px;
+    background: #b51a75;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Textos de nome e email */
+.user-name {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    letter-spacing: -0.5px;
+}
+
+.user-email {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 25px;
+}
+
+/* Caixa com efeito vidro para o username */
+.username-box {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 16px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    margin-bottom: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.edit-icon {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Grade dos contadores (Posts, Favoritos, Seguindo) */
+.stats-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.stat-number {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 2px;
+}
+
+/* Lista de botões do menu */
+.menu-list {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.menu-item {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #ffffff;
+    transition: background 0.3s, transform 0.2s;
+    backdrop-filter: blur(10px);
+}
+
+.menu-item:hover {
+    background: rgba(255, 255, 255, 0.13);
+    transform: translateY(-1px);
+}
+
+/* Círculos dos ícones do menu */
+.icon-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 18px;
+    font-size: 16px;
+}
+
+/* Tonalidades discretas nos ícones iguais à imagem original */
+.heart-icon i { color: #ff6584; }
+.book-icon i { color: #5ce1e6; }
+.gear-icon i { color: #7ed957; }
+.logout-icon i { color: #ff914d; }
+
+.menu-text {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Texto levemente opaco para o botão Sair */
+.text-muted {
+    color: rgba(255, 255, 255, 0.6);
+}
+/* Reset de Estilos Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Corpo e Fundo com Gradiente Idêntico */
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    /* Gradiente diagonal sofisticado variando do roxo escuro ao magenta/rosa vibrante */
+    background: linear-gradient(135deg, #2b083a 0%, #3a0647 30%, #a2176b 75%, #df2586 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Barra Superior (Header) */
+.header-bar {
+    width: 100%;
+    height: 65px;
+    /* Gradiente horizontal específico do cabeçalho da imagem */
+    background: linear-gradient(to right, #b4156a 0%, #3e074f 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 10;
+}
+
+/* Botão Home Translúcido */
+.home-btn {
+    background: rgba(255, 255, 255, 0.18);
+    border: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.home-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: scale(1.05);
+}
+
+.home-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Título em Fonte Cursiva Elegante */
+.header-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: center;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+html>
+
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: #f0f0f5;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    height: 100vh;
+    padding-top: 50px;
+}
+
+/* Container centralizado */
+.container {
+    width: 360px; /* similar a uma tela de app */
+    background: linear-gradient(180deg, #a51b8e, #7b0f72);
+    border-radius: 20px;
+    color: white;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Header */
+header {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: rgba(255,255,255,0.1);
+}
+
+header h1 {
+    flex: 1;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.back-btn {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Main content */
+main {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* Card central */
+.favorites-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.favorites-card .heart-icon {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.favorites-card h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.favorites-card p {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.favorites-card .empty-text {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulgue Vibe - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <div class="logo-wrapper">
+            <div class="logo-circle">
+                <svg viewBox="0 0 100 100" class="butterfly-icon">
+                    <defs>
+                        <linearGradient id="butterflyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff69b4;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#4a1b7c;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <path fill="url(#butterflyGrad)" d="M50,45 C45,25 25,20 20,35 C15,48 35,55 48,50 C32,65 22,80 35,80 C45,80 48,65 50,55 C52,65 55,80 65,80 C78,80 68,65 52,50 C65,55 85,48 80,35 C75,20 55,25 50,45 Z" />
+                </svg>
+            </div>
+        </div>
+
+        <h1 class="main-title">Bem-vindo ao Vulgue Vibe</h1>
+        <p class="subtitle">Faça login para continuar</p>
+
+        <button class="google-btn">
+            <svg class="google-icon" viewBox="0 0 24 24">
+                <path fill="#EA4335" d="M12.24 10.285V14.4h6.887c-.275 1.565-1.88 4.604-6.887 4.604-4.33 0-7.866-3.577-7.866-8s3.536-8 7.866-8c2.46 0 4.105 1.025 5.047 1.926l3.227-3.11C18.281 1.69 15.542 1 12.24 1 5.922 1 12s4.922 11 11.24 11c6.6 0 11-4.648 11-11.2 0-.753-.08-1.325-.178-1.8H12.24z"/>
+            </svg>
+            Continuar com o Google
+        </button>
+
+        <div class="divider">
+            <span>OU</span>
+        </div>
+
+        <form class="login-form">
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <div class="input-wrapper">
+                    <i class="fa-regular fa-envelope input-icon"></i>
+                    <input type="email" id="email" placeholder="seuemail@exemplo.com" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Senha</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-lock input-icon"></i>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Entrar</button>
+        </form>
+
+        <div class="form-footer">
+            <a href="#" class="footer-link">Esqueceu sua senha?</a>
+            <span class="signup-text">Não tem uma conta? <a href="#" class="signup-link">Cadastre-se</a></span>
+        </div>
+    </div>
+
+</body>
+</html>
